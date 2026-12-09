@@ -17,11 +17,10 @@ import { useProfileByAddress } from "~/hooks/useProfileByAddress";
 import type { Route } from "./+types/mypage";
 
 // 外部リンク（コミュニティ・お問い合わせ）の遷移先
-// TODO: 正式な URL が決まり次第差し替える
-const COMMUNITY_URL =
-  "https://www.figma.com/design/EPgo5kzk5BIHbCGr5WXBxs/FoR-wallet-app";
+// forforest.app に掲載されている Discord とお問い合わせフォーム
+const COMMUNITY_URL = "https://discord.gg/y5zGVeNH7D";
 const CONTACT_URL =
-  "https://www.figma.com/design/EPgo5kzk5BIHbCGr5WXBxs/FoR-wallet-app";
+  "https://docs.google.com/forms/d/e/1FAIpQLSe7Y6QOHB7-pkyAmmRNnqKBZInCJ8SB5iy6pvfyzPPQGEn5kw/viewform";
 
 export function meta(_args: Route.MetaArgs) {
   return [{ title: "マイページ | FoR" }];
