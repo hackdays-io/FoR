@@ -49,6 +49,15 @@ export default [
   // MCP（AI エージェント向けの読み取り API）
   route("api/mcp", "routes/api.mcp.ts"),
 
+  // メール通知
+  route("api/notifications/settings", "routes/api.notifications.settings.ts"),
+  route(
+    "api/notifications/unsubscribe",
+    "routes/api.notifications.unsubscribe.ts",
+  ),
+  route("api/webhooks/goldsky", "routes/api.webhooks.goldsky.ts"),
+  route("api/cron/osusowake", "routes/api.cron.osusowake.ts"),
+
   // トークン送信・受取・スキャン
   route("send", "routes/send.tsx"),
   route("receive", "routes/receive.tsx"),

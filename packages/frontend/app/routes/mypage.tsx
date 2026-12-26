@@ -98,6 +98,7 @@ export default function Mypage() {
         {/* その他 */}
         <div className="flex flex-col">
           <SectionTitle>その他</SectionTitle>
+          <NavListRow label="お知らせ受信設定" to="/settings/notifications" />
           <NavListRow label="プライバシーポリシー" to="/privacy" />
           <NavListRow label="利用規約" to="/terms" />
           <NavListRow label="コミュニティ" href={COMMUNITY_URL} />

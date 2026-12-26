@@ -57,6 +57,12 @@ AI エージェント向けの読み取り専用 API。フロントエンドの 
 - 新着取引のカーソル方式ポーリング、アドレス → 表示名の一括変換
 - 実装は `packages/frontend/app/lib/mcp/`、仕様は [docs/mcp.md](./docs/mcp.md)
 
+### 4. メール通知
+メール / Google 登録ユーザーへ Resend でお知らせメールを送る。文面もロジックもコードで管理する。
+- FoR の受け取り・ユーザー情報の確認完了（Goldsky Webhook）、おすそ分けの追加（Vercel Cron、1 日 1 回。送信数の上限のため停止中）
+- 受信設定は Privy ユーザーの custom_metadata に保存する（DB は持たない）
+- 実装は `packages/frontend/app/lib/mail/`、文面は `templates/`、仕様は [docs/email-notifications.md](./docs/email-notifications.md)
+
 ## 開発コマンド
 
 ### モノレポ全体
