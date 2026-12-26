@@ -114,7 +114,18 @@ type _Meta_ {
   hasIndexingErrors: Boolean!
 }
 
+type AllowedUser {
+  id: ID!
+  isAllowed: Boolean!
+  addedAtBlock: BigInt!
+  addedAtTimestamp: BigInt!
+  updatedAtBlock: BigInt!
+  updatedAtTimestamp: BigInt!
+  updatedAtTransactionHash: Bytes!
+}
+
 type Query {
+  allowedUser(id: ID!): AllowedUser
   _meta: _Meta_
   transferViaRouter(id: ID!): TransferViaRouter
   transferViaRouters(first: Int, skip: Int, orderBy: TransferViaRouter_orderBy, orderDirection: OrderDirection, where: TransferViaRouter_filter): [TransferViaRouter!]!

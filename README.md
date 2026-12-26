@@ -211,6 +211,7 @@ claude mcp add --transport http for https://<アプリのドメイン>/api/mcp \
 
 - [開発ガイド](./CLAUDE.md) - 開発の詳細な情報
 - [MCP サーバー](./docs/mcp.md) - AI エージェント向け読み取り API
+- [メール通知](./docs/email-notifications.md) - 通知の種類・設定手順・文面の直し方
 - [コントリビューションガイド](./CONTRIBUTING.md) - 貢献方法
 
 ## 🤝 コントリビューション

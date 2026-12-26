@@ -15,6 +15,8 @@ export type OsusowakeItem = {
   amount: number;
   description: string;
   recipient: string;
+  /** 登録日時（UNIX ミリ秒）。シートの値を読めなければ null */
+  createdAtMs: number | null;
   isNew: boolean;
   imageUrl?: string;
 };
@@ -65,20 +67,25 @@ function parseCsv(text: string): string[][] {
   return rows;
 }
 
-function parseSheetTimestamp(value: string): number | null {
+const JST_OFFSET_MS = 9 * 60 * 60 * 1000;
+
+/** シートの日時は JST。サーバーのタイムゾーン（Vercel は UTC）に左右されないよう明示的に解釈する */
+export function parseSheetTimestamp(value: string): number | null {
   const match = value.match(
     /^(\d{4})\/(\d{1,2})\/(\d{1,2})\s+(\d{1,2}):(\d{1,2}):(\d{1,2})$/,
   );
   if (!match) return null;
   const [, y, m, d, hh, mm, ss] = match;
-  return new Date(
-    Number(y),
-    Number(m) - 1,
-    Number(d),
-    Number(hh),
-    Number(mm),
-    Number(ss),
-  ).getTime();
+  return (
+    Date.UTC(
+      Number(y),
+      Number(m) - 1,
+      Number(d),
+      Number(hh),
+      Number(mm),
+      Number(ss),
+    ) - JST_OFFSET_MS
+  );
 }
 
 function toDirectDriveImageUrl(url: string): string | undefined {
@@ -126,6 +133,7 @@ export async function loadOsusowakeItems(): Promise<OsusowakeItem[]> {
       amount,
       description,
       recipient,
+      createdAtMs: ts,
       isNew,
       ...(imageUrl ? { imageUrl } : {}),
     });
