@@ -9,16 +9,24 @@ import {
 } from "~/components/ui/app-bar";
 import { Button } from "~/components/ui/button";
 import { Typography } from "~/components/ui/typography";
+import { useActiveWallet } from "~/hooks/useActiveWallet";
+import { useProfileByAddress } from "~/hooks/useProfileByAddress";
+import { buildOsusowakeFormUrl } from "~/lib/osusowake-form";
 import type { Route } from "./+types/osusowake.new";
 
 export function meta(_args: Route.MetaArgs) {
   return [{ title: "おすそわけの追加 | FoR" }];
 }
 
-const GOOGLE_FORM_URL = "https://forms.gle/BWy74cG4KemRi4DZ7";
-
 export default function OsusowakeNew() {
   const navigate = useNavigate();
+  const { address } = useActiveWallet();
+  const { data: profile } = useProfileByAddress(address);
+  // 「支払先」はアドレスでも解決できるため、プロフィール取得中・未設定ならアドレスを使う
+  const formUrl = buildOsusowakeFormUrl(
+    import.meta.env.VITE_OSUSOWAKE_FORM_URL,
+    profile?.name || address,
+  );
 
   return (
     <div className="flex min-h-dvh flex-col bg-bg-default">
@@ -48,7 +56,7 @@ export default function OsusowakeNew() {
       </div>
 
       <div className="px-20 pt-12 pb-32">
-        <a href={GOOGLE_FORM_URL} target="_blank" rel="noopener noreferrer">
+        <a href={formUrl} target="_blank" rel="noopener noreferrer">
           <Button className="w-full">
             おすそわけする
             <ExternalLink size={16} />
